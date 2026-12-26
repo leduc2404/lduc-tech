@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Download, Menu, Moon, Search, Sun, X } from 'lucide-react';
+import { Coffee, Download, Menu, Moon, Search, Sun, X } from 'lucide-react';
 import type { Lang } from '@/data/keepframe';
 import { localizePath, NAV_ITEMS, SITE_META, switchLangPath } from '@/data/ui';
 import { BrandMark, GitHubIcon } from './PlatformIcons';
@@ -163,6 +163,15 @@ export default function Navbar({ lang: initialLang, currentPath: initialPath }: 
               </button>
 
               <a
+                href={localizePath('/sponsor', lang)}
+                className="hidden h-9 items-center gap-1.5 rounded-full border border-amber/35 bg-amber-soft px-3.5 text-xs font-semibold text-amber transition-all hover:border-amber lg:inline-flex"
+                title={lang === 'vi' ? 'Mời mình ly cà phê' : 'Buy me a coffee'}
+              >
+                <Coffee className="h-3.5 w-3.5" />
+                <span>{lang === 'vi' ? 'Ủng hộ' : 'Sponsor'}</span>
+              </a>
+
+              <a
                 href={SITE_META.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -230,7 +239,14 @@ export default function Navbar({ lang: initialLang, currentPath: initialPath }: 
                   <span>{lang === 'vi' ? 'Tìm nhanh...' : 'Quick search...'}</span>
                 </button>
               </nav>
-              <div className="mt-3 border-t border-line pt-3">
+              <div className="mt-3 space-y-2 border-t border-line pt-3">
+                <a
+                  href={localizePath('/sponsor', lang)}
+                  className="flex h-10 w-full items-center justify-center gap-2 rounded-2xl border border-amber/35 bg-amber-soft text-sm font-semibold text-amber"
+                >
+                  <Coffee className="h-4 w-4" />
+                  <span>{lang === 'vi' ? 'Mời mình ly cà phê' : 'Buy me a coffee'}</span>
+                </a>
                 <a
                   href={localizePath('/download/keepframe', lang)}
                   className="btn-primary flex h-11 w-full items-center justify-center gap-2 rounded-2xl text-sm font-semibold"

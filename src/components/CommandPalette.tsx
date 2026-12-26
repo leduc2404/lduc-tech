@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import {
   BookOpen,
   Check,
+  Coffee,
   Copy,
   Download,
   ExternalLink,
@@ -130,6 +131,15 @@ export default function CommandPalette({
         icon: <History className="h-4 w-4" />,
         keywords: 'changelog update cap nhat moi',
         action: () => navigateTo(localizePath('/changelog', lang)),
+      },
+      {
+        id: 'nav-sponsor',
+        group: gNav,
+        title: lang === 'vi' ? 'Mời mình ly cà phê (Ủng hộ dự án)' : 'Buy Me a Coffee (Sponsor)',
+        subtitle: 'VietQR (Techcombank) · Crypto (BSC BEP20)',
+        icon: <Coffee className="h-4 w-4 text-amber" />,
+        keywords: 'sponsor donate coffee ung ho ca phe vietqr techcombank crypto bsc',
+        action: () => navigateTo(localizePath('/sponsor', lang)),
       },
     ];
 

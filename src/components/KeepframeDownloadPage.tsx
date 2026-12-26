@@ -7,6 +7,7 @@ import {
   BookOpen,
   CheckCircle2,
   ChevronDown,
+  Coffee,
   Download,
   ExternalLink,
   Heart,
@@ -511,6 +512,36 @@ export default function KeepframeDownloadPage({ lang }: { lang: Lang }) {
                 <p className="mt-2 text-sm leading-relaxed text-ink-secondary">{item.body[lang]}</p>
               </div>
             ))}
+          </div>
+        </section>
+
+        {/* ── WARM SPONSOR STRIP ─────────────────────────────────────── */}
+        <section className="mt-10">
+          <div className="flex flex-col items-start justify-between gap-4 rounded-[28px] border border-amber/30 bg-gradient-to-r from-amber-soft/80 via-surface to-peach/65 p-6 shadow-[var(--shadow-card)] sm:flex-row sm:items-center">
+            <div className="flex items-start gap-3.5">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-surface text-amber shadow-sm ring-1 ring-amber/20">
+                <Coffee className="h-5 w-5" />
+              </span>
+              <div>
+                <h2 className="text-base font-bold text-ink">
+                  {lang === 'vi'
+                    ? 'Thấy Keepframe hữu ích? Mời mình ly cà phê nhé!'
+                    : 'Enjoying Keepframe? Buy me a coffee!'}
+                </h2>
+                <p className="mt-0.5 text-xs leading-relaxed text-ink-secondary sm:text-sm">
+                  {lang === 'vi'
+                    ? 'Hỗ trợ VietQR (Techcombank) và Crypto (BSC BEP20). Hoàn toàn tự nguyện — Keepframe vẫn luôn miễn phí!'
+                    : 'Supports Vietnam VietQR (Techcombank) & Crypto (BSC BEP20). Always optional — Keepframe stays free!'}
+                </p>
+              </div>
+            </div>
+            <a
+              href={localizePath('/sponsor', lang)}
+              className="btn-primary inline-flex h-11 shrink-0 items-center gap-2 rounded-full px-5 text-sm font-bold"
+            >
+              <Coffee className="h-4 w-4" />
+              <span>{lang === 'vi' ? 'Ủng hộ ngay' : 'Sponsor'}</span>
+            </a>
           </div>
         </section>
 
