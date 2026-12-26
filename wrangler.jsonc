@@ -5,5 +5,9 @@
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page"
-  }
+  },
+  "routes": [
+    { "pattern": "lduc.tech", "custom_domain": true },
+    { "pattern": "www.lduc.tech", "custom_domain": true }
+  ]
 }
