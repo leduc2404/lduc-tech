@@ -9,7 +9,7 @@ Website giới thiệu và tải xuống phần mềm miễn phí cho tên miề
 - **Tailwind CSS v4.3** (`@tailwindcss/vite`)
 - **Vite 8.4** (Rolldown)
 - **Motion 15** + **Lucide React 1.96**
-- **Cloudflare Pages** (không giới hạn băng thông tĩnh, cấu hình qua `wrangler.jsonc`, `public/_redirects`, `public/_headers`)
+- **Cloudflare Workers Static Assets** (giao diện hợp nhất mới của Pages, không giới hạn băng thông tĩnh, cấu hình qua `wrangler.jsonc`, `public/_redirects`, `public/_headers`)
 
 ## Cấu trúc chính
 
@@ -48,18 +48,14 @@ gh auth login --web
 gh auth status
 ```
 
-## Tạo project & gắn tên miền `lduc.tech`
+## Deploy & gắn tên miền `lduc.tech`
 
 ```powershell
-# Tạo project lần đầu (chọn branch main)
-wrangler pages project create lduc-tech --production-branch=main
-
-# Deploy bản production
 cd e:\PROJECT\lduc-tech
 npm run deploy
 ```
 
-Sau đó vào **Cloudflare Dashboard → Workers & Pages → `lduc-tech` → Custom domains → Set up a custom domain** và nhập `lduc.tech` (cùng `www.lduc.tech` nếu muốn).
+Sau đó vào **Cloudflare Dashboard → Workers & Pages → `lduc-tech` → Settings → Domains & Routes → Add → Custom domain** và nhập `lduc.tech` (cùng `www.lduc.tech` nếu muốn).
 
 ## Shortlink sẵn có (`public/_redirects`)
 

@@ -9,8 +9,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "astro": "astro",
-    "cf:preview": "astro build && wrangler pages dev dist",
-    "deploy": "astro build && wrangler pages deploy dist --project-name=lduc-tech"
+    "cf:preview": "astro build && wrangler dev",
+    "deploy": "astro build && wrangler deploy"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.11",
