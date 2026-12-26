@@ -1,0 +1,27 @@
+# lduc.tech — Software Lab & Release Hub by Lê Đức
+
+> Official software showcase and verified download hub for open-source desktop apps and developer tools created by Lê Đức (https://leducisme.cv).
+
+## Flagship Release
+
+- **Keepframe v2.2.0** (MIT License) — Unofficial open-source native desktop client and desktop-pinned widget for Windows 10/11 (x64), macOS 13.3+ (Apple Silicon & Intel), and Ubuntu 22.04/24.04+ (x64), compatible with Locket Camera.
+  - Built with Tauri v2, Rust, React 19, TypeScript, and Bun.
+  - Windows NSIS Installer: 3.9 MB (`Keepframe_2.2.0_x64-setup.exe`)
+  - macOS Apple Silicon DMG: 5.5 MB (`Keepframe_2.2.0_aarch64.dmg`)
+  - macOS Intel DMG: 5.8 MB (`Keepframe_2.2.0_x64.dmg`)
+  - Ubuntu `.deb`: 5.7 MB (`Keepframe_2.2.0_amd64.deb`)
+  - Portable AppImage: 145.5 MB (`Keepframe_2.2.0_amd64.AppImage`)
+  - All releases are checksum-verified via `SHA256SUMS.txt` on GitHub Releases: https://github.com/leduc2404/keepframe/releases/latest
+  - Clean-room BYOK architecture: zero bundled third-party API keys, zero relay servers, zero telemetry.
+
+## Pages
+
+- `/` — Main menu & product showcase hub (Vietnamese)
+- `/en` — Main menu & product showcase hub (English)
+- `/download` — Software download center
+- `/download/keepframe` — Keepframe installers, OS auto-detection, SHA-256 verification & setup wizard
+- `/docs/keepframe` — API key (BYOK) guide, SmartScreen/Gatekeeper/Wayland notes, build from source & FAQ
+- `/changelog` — Full release history (v2.2.0 down to v1.0.0)
+- Portfolio & CV: https://leducisme.cv
+- Source code: https://github.com/leduc2404
+

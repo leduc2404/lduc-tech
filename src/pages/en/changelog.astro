@@ -1,0 +1,15 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ChangelogPage from '@/components/ChangelogPage';
+import { KEEPFRAME_VERSION } from '@/data/keepframe';
+---
+
+<BaseLayout
+  lang="en"
+  currentPath="/en/changelog"
+  title={`Keepframe Changelog (v${KEEPFRAME_VERSION}) | lduc.tech`}
+  description="Complete Keepframe release history from v1.0.0 to v2.2.0: macOS wallpaper layer, idle GPU optimization, security hardening, and updater details."
+>
+  <ChangelogPage client:load lang="en" />
+</BaseLayout>
+

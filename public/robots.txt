@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lduc.tech/sitemap-index.xml
+

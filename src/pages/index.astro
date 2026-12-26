@@ -1,0 +1,31 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import MainHubHome from '@/components/MainHubHome';
+import { KEEPFRAME_VERSION } from '@/data/keepframe';
+import { SITE_META } from '@/data/ui';
+
+const websiteJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'lduc.tech',
+  url: SITE_META.url,
+  description: `Trang chủ giới thiệu và tải xuống phần mềm miễn phí của Lê Đức — bắt đầu với Keepframe v${KEEPFRAME_VERSION}.`,
+  inLanguage: 'vi-VN',
+  author: {
+    '@type': 'Person',
+    name: 'Lê Đức',
+    url: SITE_META.portfolioUrl,
+    image: `${SITE_META.url}/avatar.png`,
+  },
+};
+---
+
+<BaseLayout
+  lang="vi"
+  currentPath="/"
+  title="lduc.tech — Góc ứng dụng miễn phí của Lê Đức"
+  description={`Chào mừng đến với lduc.tech. Khám phá và tải xuống Keepframe v${KEEPFRAME_VERSION} miễn phí cho MacBook, Windows và Ubuntu.`}
+  jsonLd={websiteJsonLd}
+>
+  <MainHubHome client:load lang="vi" />
+</BaseLayout>

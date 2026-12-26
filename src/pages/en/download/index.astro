@@ -1,0 +1,15 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import DownloadCenterPage from '@/components/DownloadCenterPage';
+import { KEEPFRAME_VERSION } from '@/data/keepframe';
+---
+
+<BaseLayout
+  lang="en"
+  currentPath="/en/download"
+  title="Downloads — Software Center | lduc.tech"
+  description={`Download Keepframe v${KEEPFRAME_VERSION} for Windows, macOS, and Ubuntu with SHA-256 checksums, plus local-first web apps by Lê Đức.`}
+>
+  <DownloadCenterPage client:load lang="en" />
+</BaseLayout>
+

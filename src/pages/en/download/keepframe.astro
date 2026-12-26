@@ -1,0 +1,30 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import KeepframeDownloadPage from '@/components/KeepframeDownloadPage';
+import { KEEPFRAME_VERSION } from '@/data/keepframe';
+import { SITE_META } from '@/data/ui';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Keepframe',
+  operatingSystem: 'Windows 10/11, macOS 13.3+, Ubuntu 22.04+',
+  applicationCategory: 'SocialNetworkingApplication',
+  softwareVersion: KEEPFRAME_VERSION,
+  fileSize: '3.9 MB',
+  license: 'https://opensource.org/licenses/MIT',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  downloadUrl: `${SITE_META.url}/en/download/keepframe`,
+};
+---
+
+<BaseLayout
+  lang="en"
+  currentPath="/en/download/keepframe"
+  title={`Download Keepframe v${KEEPFRAME_VERSION} (Windows, macOS, Ubuntu) | lduc.tech`}
+  description={`Download verified Keepframe v${KEEPFRAME_VERSION} installers from GitHub Releases: Windows .exe (3.9 MB) / .msi, macOS Apple Silicon & Intel .dmg, Ubuntu .deb & AppImage with SHA-256 sums.`}
+  jsonLd={jsonLd}
+>
+  <KeepframeDownloadPage client:load lang="en" />
+</BaseLayout>
+

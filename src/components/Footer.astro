@@ -1,0 +1,135 @@
+---
+import { KEEPFRAME_LATEST_URL, KEEPFRAME_REPO_URL, KEEPFRAME_VERSION, type Lang } from '@/data/keepframe';
+import { localizePath, SITE_META } from '@/data/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-20 border-t border-line bg-elevated/55">
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-14">
+    <div class="grid gap-10 md:grid-cols-12">
+      <div class="md:col-span-5">
+        <a href={localizePath('/', lang)} class="inline-flex items-center gap-3">
+          <img
+            src="/avatar.png"
+            alt="lduc.tech — Lê Đức"
+            class="h-10 w-10 rounded-full object-cover ring-2 ring-line-strong shadow-sm"
+            width="40"
+            height="40"
+          />
+          <div>
+            <span class="block font-display text-xl font-bold leading-none tracking-tight text-ink">
+              lduc<span class="text-amber">.tech</span>
+            </span>
+            <span class="mt-1 block text-xs text-muted">
+              {lang === 'vi' ? 'Sản phẩm của Lê Đức' : 'Made with care by Lê Đức'}
+            </span>
+          </div>
+        </a>
+        <p class="mt-4 max-w-sm text-sm leading-relaxed text-ink-secondary">
+          {lang === 'vi'
+            ? 'Trang chủ giới thiệu và tải xuống chính thức các ứng dụng miễn phí, dễ dùng và an toàn của Lê Đức — bắt đầu từ Keepframe.'
+            : 'Official home and download hub for friendly, private, free apps by Lê Đức — starting with Keepframe.'}
+        </p>
+        <div class="mt-4 inline-flex items-center gap-2 rounded-full bg-ok-soft px-3 py-1 text-xs font-medium text-ok">
+          <span class="inline-block h-2 w-2 rounded-full bg-ok"></span>
+          <span>
+            {lang === 'vi'
+              ? `Keepframe v${KEEPFRAME_VERSION} · Sẵn sàng tải miễn phí`
+              : `Keepframe v${KEEPFRAME_VERSION} · Free & Ready`}
+          </span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-7">
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-muted">
+            {lang === 'vi' ? 'Ứng dụng' : 'Apps'}
+          </h3>
+          <ul class="mt-3 space-y-2.5 text-sm">
+            <li>
+              <a href={localizePath('/download/keepframe', lang)} class="font-medium text-ink-secondary transition-colors hover:text-amber">
+                Keepframe v{KEEPFRAME_VERSION}
+              </a>
+            </li>
+            <li>
+              <span class="text-xs text-muted">
+                {lang === 'vi' ? 'Thêm dự án sắp ra mắt…' : 'More projects coming soon…'}
+              </span>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-muted">
+            {lang === 'vi' ? 'Hỗ trợ' : 'Help'}
+          </h3>
+          <ul class="mt-3 space-y-2.5 text-sm">
+            <li>
+              <a href={localizePath('/download/keepframe', lang)} class="text-ink-secondary transition-colors hover:text-ink">
+                {lang === 'vi' ? 'Tải Keepframe' : 'Download Keepframe'}
+              </a>
+            </li>
+            <li>
+              <a href={localizePath('/docs/keepframe', lang)} class="text-ink-secondary transition-colors hover:text-ink">
+                {lang === 'vi' ? 'Hướng dẫn cài máy Mac' : 'macOS Install Guide'}
+              </a>
+            </li>
+            <li>
+              <a href={localizePath('/changelog', lang)} class="text-ink-secondary transition-colors hover:text-ink">
+                {lang === 'vi' ? 'Có gì mới?' : 'What’s new?'}
+              </a>
+            </li>
+            <li>
+              <a href={KEEPFRAME_LATEST_URL} target="_blank" rel="noopener noreferrer" class="text-ink-secondary transition-colors hover:text-ink">
+                GitHub Releases
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-muted">
+            {lang === 'vi' ? 'Kết nối' : 'Say hi'}
+          </h3>
+          <ul class="mt-3 space-y-2.5 text-sm">
+            <li>
+              <a href={SITE_META.portfolioUrl} target="_blank" rel="noopener noreferrer" class="text-ink-secondary transition-colors hover:text-ink">
+                leducisme.cv
+              </a>
+            </li>
+            <li>
+              <a href={SITE_META.githubUrl} target="_blank" rel="noopener noreferrer" class="text-ink-secondary transition-colors hover:text-ink">
+                GitHub @leduc2404
+              </a>
+            </li>
+            <li>
+              <a href={KEEPFRAME_REPO_URL} target="_blank" rel="noopener noreferrer" class="text-ink-secondary transition-colors hover:text-ink">
+                {lang === 'vi' ? 'Mã nguồn mở' : 'Source code'}
+              </a>
+            </li>
+            <li>
+              <a href={`mailto:${SITE_META.email}`} class="text-ink-secondary transition-colors hover:text-ink">
+                {SITE_META.email}
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-10 flex flex-col gap-3 border-t border-line pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+      <p>© {year} Lê Đức · lduc.tech · {lang === 'vi' ? 'Miễn phí & Mã nguồn mở' : 'Free & Open Source'}</p>
+      <p class="max-w-lg sm:text-right">
+        {lang === 'vi'
+          ? 'Keepframe là ứng dụng cộng đồng độc lập, không phải sản phẩm chính thức của Locket Labs, Inc.'
+          : 'Keepframe is an independent community project, not affiliated with Locket Labs, Inc.'}
+      </p>
+    </div>
+  </div>
+</footer>

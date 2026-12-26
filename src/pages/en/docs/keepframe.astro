@@ -1,0 +1,13 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import DocsPage from '@/components/DocsPage';
+---
+
+<BaseLayout
+  lang="en"
+  currentPath="/en/docs/keepframe"
+  title="Mac Install Guide (Sequoia, Tahoe, Sonoma, Ventura) — Keepframe | lduc.tech"
+  description="Gentle visual step-by-step Keepframe installation guide for Apple Silicon and Intel Macs across macOS Sequoia 15, Tahoe 26, Sonoma 14, and Ventura 13."
+>
+  <DocsPage client:load lang="en" />
+</BaseLayout>

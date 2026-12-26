@@ -1,0 +1,131 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer.astro';
+import { SITE_META, switchLangPath } from '@/data/ui';
+import type { Lang } from '@/data/keepframe';
+import '@/styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  lang: Lang;
+  currentPath: string;
+  ogImage?: string;
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+}
+
+const {
+  title,
+  description,
+  lang,
+  currentPath,
+  ogImage = '/keepframe/samples/sample-1.jpg',
+  jsonLd,
+} = Astro.props;
+
+const canonicalUrl = `${SITE_META.url}${currentPath === '/' ? '' : currentPath}`;
+const viUrl = `${SITE_META.url}${switchLangPath(currentPath, 'vi') === '/' ? '' : switchLangPath(currentPath, 'vi')}`;
+const enUrl = `${SITE_META.url}${switchLangPath(currentPath, 'en')}`;
+const fullOgImage = ogImage.startsWith('http') ? ogImage : `${SITE_META.url}${ogImage}`;
+
+const defaultJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'lduc.tech',
+  url: SITE_META.url,
+  description,
+  inLanguage: lang === 'vi' ? 'vi-VN' : 'en-US',
+  author: {
+    '@type': 'Person',
+    name: SITE_META.author,
+    url: SITE_META.portfolioUrl,
+    image: `${SITE_META.url}/avatar.png`,
+    sameAs: [SITE_META.githubUrl],
+  },
+};
+
+const structuredData = jsonLd ?? defaultJsonLd;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fffbf5" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="vi" href={viUrl || SITE_META.url} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={viUrl || SITE_META.url} />
+
+    <!-- Site icon from GitHub avatar (leduc2404) -->
+    <link rel="icon" type="image/png" href="/avatar.png" />
+    <link rel="apple-touch-icon" href="/avatar.png" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="lduc.tech" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={fullOgImage} />
+    <meta property="og:locale" content={lang === 'vi' ? 'vi_VN' : 'en_US'} />
+    <meta property="og:locale:alternate" content={lang === 'vi' ? 'en_US' : 'vi_VN'} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={fullOgImage} />
+
+    <!-- Friendly rounded Vietnamese fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <script is:inline>
+      (() => {
+        const applyTheme = () => {
+          try {
+            const saved = localStorage.getItem('lduc-theme-v2');
+            const theme = saved === 'dark' ? 'dark' : 'light';
+            document.documentElement.classList.toggle('dark', theme === 'dark');
+            const meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', theme === 'dark' ? '#151210' : '#fffbf5');
+          } catch {
+            document.documentElement.classList.remove('dark');
+          }
+        };
+        applyTheme();
+        document.addEventListener('astro:after-swap', applyTheme);
+      })();
+    </script>
+
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    <ClientRouter />
+  </head>
+  <body class="bg-canvas text-ink antialiased">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:bg-amber focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-amber-ink"
+    >
+      {lang === 'vi' ? 'Chuyển đến nội dung chính' : 'Skip to main content'}
+    </a>
+
+    <Navbar client:load lang={lang} currentPath={currentPath} transition:persist="navbar" />
+
+    <main id="main-content" class="min-h-[calc(100dvh-12rem)] pt-20">
+      <slot />
+    </main>
+
+    <Footer lang={lang} />
+  </body>
+</html>

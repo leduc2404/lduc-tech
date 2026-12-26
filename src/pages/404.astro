@@ -1,0 +1,27 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  lang="vi"
+  currentPath="/404"
+  title="404 — Không tìm thấy trang | lduc.tech"
+  description="Trang bạn đang tìm không tồn tại hoặc đã được chuyển hướng trên lduc.tech."
+>
+  <section class="mx-auto flex max-w-2xl flex-col items-center justify-center px-4 py-28 text-center">
+    <p class="text-sm font-bold text-amber">Ôi, lạc đường mất rồi (404)</p>
+    <h1 class="mt-3 text-4xl font-bold text-ink sm:text-5xl">Không tìm thấy trang này</h1>
+    <p class="mt-3 text-sm text-ink-secondary">
+      Đường dẫn có thể đã đổi. Bạn quay lại trang chủ hoặc trang tải Keepframe nhé!
+    </p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a href="/" class="btn-primary inline-flex h-11 items-center rounded-full px-6 text-sm font-bold">
+        Về trang chủ
+      </a>
+      <a href="/download/keepframe" class="btn-secondary inline-flex h-11 items-center rounded-full px-6 text-sm font-semibold">
+        Tải Keepframe
+      </a>
+    </div>
+  </section>
+</BaseLayout>
+

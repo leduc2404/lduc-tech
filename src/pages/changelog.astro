@@ -1,0 +1,15 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ChangelogPage from '@/components/ChangelogPage';
+import { KEEPFRAME_VERSION } from '@/data/keepframe';
+---
+
+<BaseLayout
+  lang="vi"
+  currentPath="/changelog"
+  title={`Nhật ký cập nhật Keepframe v${KEEPFRAME_VERSION} | lduc.tech`}
+  description="Lịch sử phiên bản đầy đủ của Keepframe từ v1.0.0 tới v2.2.0: tính năng mới, tối ưu GPU/CPU idle và nâng cấp bảo mật."
+>
+  <ChangelogPage client:load lang="vi" />
+</BaseLayout>
+

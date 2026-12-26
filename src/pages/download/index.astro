@@ -1,0 +1,15 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import DownloadCenterPage from '@/components/DownloadCenterPage';
+import { KEEPFRAME_VERSION } from '@/data/keepframe';
+---
+
+<BaseLayout
+  lang="vi"
+  currentPath="/download"
+  title="Tải về — Trung tâm Phần mềm | lduc.tech"
+  description={`Tải Keepframe v${KEEPFRAME_VERSION} (Windows, macOS, Ubuntu) kèm mã xác thực SHA-256 và khám phá các ứng dụng web mã nguồn mở của Lê Đức.`}
+>
+  <DownloadCenterPage client:load lang="vi" />
+</BaseLayout>
+

@@ -1,0 +1,186 @@
+/*
+ * Scoped 1:1 CSS tokens & animations ported directly from Keepframe Desktop Widget 2.0
+ * (apps/desktop/src/styles/tokens.css + global.css).
+ * Scoped inside .kf-widget-scope so it never conflicts with lduc.tech's light cream theme.
+ */
+
+.kf-widget-scope {
+  --bg-canvas: #08080a;
+  --bg-surface: #111116;
+  --bg-panel: #16161d;
+  --bg-elevated: #1f1f29;
+  --bg-hover: #292936;
+  --bg-floating: #1c1c25;
+  --bg-input: #0c0c11;
+  --bg-glass: rgba(16, 16, 22, 0.84);
+
+  --text-primary: #faf9f6;
+  --text-secondary: #cbc9d4;
+  --text-muted: #9491a1;
+
+  --accent-amber: #ffb800;
+  --accent-amber-hover: #ffc933;
+  --accent-amber-soft: rgba(255, 184, 0, 0.15);
+  --accent-ink: #120f04;
+
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.15);
+  --success: #34d399;
+  --success-soft: rgba(52, 211, 153, 0.15);
+
+  --border-hairline: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.17);
+  --border-amber: rgba(255, 184, 0, 0.48);
+
+  --surface-sheen: inset 0 1px 0 rgba(255, 255, 255, 0.055);
+  --shadow-card: 0 10px 28px -12px rgba(0, 0, 0, 0.65);
+  --shadow-modal: 0 28px 64px -16px rgba(0, 0, 0, 0.82);
+
+  color: var(--text-primary);
+  font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+}
+
+.kf-widget-scope[data-kf-theme="noel"] {
+  --bg-canvas: #0c1412;
+  --bg-surface: #121d1a;
+  --bg-panel: #172420;
+  --bg-elevated: #20302b;
+  --bg-hover: #293c36;
+  --bg-floating: #192622;
+  --bg-input: #09100e;
+  --bg-glass: rgba(18, 29, 26, 0.88);
+
+  --text-primary: #faf6ef;
+  --text-secondary: #d2dcd6;
+  --text-muted: #96a59d;
+
+  --accent-amber: #f5b942;
+  --accent-amber-hover: #ffc95c;
+  --accent-amber-soft: rgba(245, 185, 66, 0.16);
+  --accent-ink: #1a1204;
+
+  --border-hairline: rgba(235, 244, 248, 0.11);
+  --border-strong: rgba(235, 244, 248, 0.19);
+  --border-amber: rgba(245, 185, 66, 0.52);
+}
+
+.kf-widget-scope img,
+.kf-widget-scope video {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+.kf-widget-scope .font-mono-code {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@keyframes locketModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.locket-modal-in {
+  animation: locketModalIn 210ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes locketEmojiPop {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.5);
+  }
+  28% {
+    opacity: 1;
+    transform: translateY(-6px) scale(1.16);
+  }
+  68% {
+    opacity: 1;
+    transform: translateY(-14px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-34px) scale(0.9);
+  }
+}
+
+.locket-emoji-pop {
+  animation: locketEmojiPop 1050ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes kfAperturePulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.045);
+    opacity: 1;
+  }
+}
+
+.kf-aperture-pulse {
+  animation: kfAperturePulse 1.8s ease-in-out infinite;
+}
+
+.kf-widget-scope .kf-no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.kf-widget-scope .kf-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Scoped Noel Ấm Áp ambient snowfall & frost card sheen for KeepframeAppPreview */
+@keyframes kfSnowFall {
+  0% {
+    transform: translate3d(0, -12px, 0);
+  }
+  50% {
+    transform: translate3d(var(--snow-drift, 8px), 260px, 0);
+  }
+  100% {
+    transform: translate3d(calc(var(--snow-drift, 8px) * -0.4), 560px, 0);
+  }
+}
+
+.kf-widget-scope .kf-snowflake {
+  animation-name: kfSnowFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes kfSnowDriftTop {
+  0% {
+    transform: translate3d(0, -8px, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.32;
+  }
+  85% {
+    opacity: 0.22;
+  }
+  100% {
+    transform: translate3d(12px, 56px, 0);
+    opacity: 0;
+  }
+}
+
+.kf-widget-scope .kf-snowflake-top {
+  animation-name: kfSnowDriftTop;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.kf-widget-scope[data-kf-theme="noel"] .kf-app-snow-btn {
+  border-color: rgba(220, 234, 250, 0.22);
+  box-shadow: inset 0 1px 0 rgba(244, 249, 255, 0.22);
+}
+
