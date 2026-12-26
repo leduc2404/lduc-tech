@@ -27,28 +27,17 @@ export default function MainHubHome({ lang }: { lang: Lang }) {
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           className="text-center"
         >
-          <div className="mx-auto mb-5 inline-flex items-center gap-3 rounded-full border border-line bg-surface/90 py-1.5 pr-4 pl-1.5 shadow-sm backdrop-blur-sm">
-            <img
-              src="/avatar.png"
-              alt="Lê Đức — lduc.tech"
-              width="32"
-              height="32"
-              className="h-8 w-8 rounded-full object-cover ring-1 ring-line-strong"
-            />
-            <span className="text-xs font-semibold text-ink-secondary">
-              {lang === 'vi' ? 'Góc ứng dụng nhỏ của Lê Đức' : 'Apps crafted by Lê Đức'}
-            </span>
-          </div>
+          <img
+            src="/avatar.png"
+            alt="Lê Đức — lduc.tech"
+            width="52"
+            height="52"
+            className="mx-auto mb-5 h-13 w-13 rounded-full object-cover shadow-md ring-2 ring-line-strong"
+          />
 
           <h1 className="font-display text-[2.6rem] font-bold leading-[1.06] tracking-tight text-ink sm:text-[3.75rem]">
             lduc<span className="text-amber">.tech</span>
           </h1>
-
-          <p className="mx-auto mt-4 max-w-lg text-pretty text-[16px] leading-relaxed text-ink-secondary sm:text-[17.5px]">
-            {lang === 'vi'
-              ? 'Những ứng dụng nhỏ mình làm cho cuộc sống hằng ngày — nhẹ máy, tôn trọng riêng tư và miễn phí hoàn toàn.'
-              : 'Thoughtful little apps built for everyday life — lightweight, private, and completely free.'}
-          </p>
         </motion.div>
 
         {/* Single Spotlight Entry: Keepframe */}
