@@ -165,7 +165,7 @@ export default function KeepframeAppPreview({ lang }: { lang: Lang }) {
         {/* ── LEFT NAVIGATION RAIL (1:1 AppShell.tsx) ───────────────── */}
         <aside
           className={`relative hidden shrink-0 flex-col justify-between border-r border-[var(--border-hairline)] bg-[var(--bg-surface)] transition-[width,padding] duration-200 ease-out md:flex ${
-            collapsed ? 'w-[70px] px-2 py-3.5' : 'w-[208px] p-3.5'
+            collapsed ? 'w-[70px] px-2 py-3.5' : 'w-[228px] p-3.5'
           }`}
         >
           {isNoel ? (
