@@ -16,10 +16,12 @@ import {
   formatVnd,
   SPONSOR_BANK,
   SPONSOR_CRYPTO,
+  SPONSOR_GITHUB,
 } from '@/data/sponsor';
 import CopyButton from './CopyButton';
+import { GitHubIcon } from './PlatformIcons';
 
-type SponsorTab = 'bank' | 'crypto';
+type SponsorTab = 'bank' | 'github' | 'crypto';
 
 export default function SponsorPanel({ lang }: { lang: Lang }) {
   const [tab, setTab] = useState<SponsorTab>('bank');
@@ -37,7 +39,6 @@ export default function SponsorPanel({ lang }: { lang: Lang }) {
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
-      {/* Header */}
       <div className="mx-auto max-w-xl text-center">
         <span className="inline-flex items-center gap-2 rounded-full border border-amber/30 bg-amber-soft px-3.5 py-1 text-xs font-bold text-amber">
           <Coffee className="h-3.5 w-3.5" />
@@ -58,16 +59,15 @@ export default function SponsorPanel({ lang }: { lang: Lang }) {
 
         <p className="mt-3 text-sm leading-relaxed text-ink-secondary sm:text-base">
           {lang === 'vi'
-            ? 'Mọi ứng dụng trên lduc.tech (như Keepframe) luôn miễn phí và không quảng cáo. Sự ủng hộ của bạn là động lực để mình duy trì tên miền và ra thêm tính năng mới!'
+            ? 'Keepframe và mọi ứng dụng trên lduc.tech luôn miễn phí, không quảng cáo. Sự ủng hộ của bạn giúp duy trì tên miền và phát triển thêm tính năng mới!'
             : 'Keepframe and every app on lduc.tech stay free and ad-free. Your support helps cover domain costs and fuels new updates!'}
         </p>
       </div>
 
-      {/* Main Card */}
       <div className="surface-card mt-10 overflow-hidden rounded-[34px] p-5 shadow-[var(--shadow-float)] sm:p-8">
-        {/* Payment Method Tabs */}
+        {/* 3 Payment Method Tabs */}
         <div
-          className="mx-auto flex max-w-md gap-1.5 rounded-full border border-line bg-elevated/80 p-1.5"
+          className="mx-auto flex max-w-xl flex-wrap gap-1.5 rounded-3xl border border-line bg-elevated/80 p-1.5 sm:rounded-full"
           role="tablist"
         >
           <button
@@ -75,14 +75,29 @@ export default function SponsorPanel({ lang }: { lang: Lang }) {
             role="tab"
             aria-selected={tab === 'bank'}
             onClick={() => setTab('bank')}
-            className={`flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition-all ${
+            className={`flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold whitespace-nowrap transition-all ${
               tab === 'bank'
                 ? 'bg-cta text-cta-ink shadow-sm'
                 : 'text-ink-secondary hover:text-ink'
             }`}
           >
             <Landmark className="h-4 w-4" />
-            <span>{lang === 'vi' ? 'Chuyển khoản VN' : 'Vietnam VietQR'}</span>
+            <span>VietQR (VN)</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === 'github'}
+            onClick={() => setTab('github')}
+            className={`flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold whitespace-nowrap transition-all ${
+              tab === 'github'
+                ? 'bg-cta text-cta-ink shadow-sm'
+                : 'text-ink-secondary hover:text-ink'
+            }`}
+          >
+            <Heart className="h-4 w-4" />
+            <span>GitHub Sponsors</span>
           </button>
 
           <button
@@ -90,19 +105,19 @@ export default function SponsorPanel({ lang }: { lang: Lang }) {
             role="tab"
             aria-selected={tab === 'crypto'}
             onClick={() => setTab('crypto')}
-            className={`flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition-all ${
+            className={`flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold whitespace-nowrap transition-all ${
               tab === 'crypto'
                 ? 'bg-cta text-cta-ink shadow-sm'
                 : 'text-ink-secondary hover:text-ink'
             }`}
           >
             <Wallet className="h-4 w-4" />
-            <span>Crypto (BEP20)</span>
+            <span>Crypto</span>
           </button>
         </div>
 
         <AnimatePresence mode="wait">
-          {tab === 'bank' ? (
+          {tab === 'bank' && (
             <motion.div
               key="bank"
               initial={{ opacity: 0, y: 10 }}
@@ -111,7 +126,6 @@ export default function SponsorPanel({ lang }: { lang: Lang }) {
               transition={{ duration: 0.2 }}
               className="mt-8 grid gap-8 md:grid-cols-12 md:items-center"
             >
-              {/* Left: Dynamic VietQR */}
               <div className="flex flex-col items-center md:col-span-5">
                 <div className="overflow-hidden rounded-[26px] border border-line-strong bg-white p-3 shadow-md">
                   <img
@@ -137,9 +151,7 @@ export default function SponsorPanel({ lang }: { lang: Lang }) {
                 </a>
               </div>
 
-              {/* Right: Tiers + Bank Info Copy */}
               <div className="space-y-5 md:col-span-7">
-                {/* Amount selector */}
                 <div>
                   <p className="mb-2.5 text-xs font-bold uppercase tracking-wider text-muted">
                     {lang === 'vi' ? 'Chọn mức ủng hộ' : 'Choose an amount'}
@@ -186,7 +198,6 @@ export default function SponsorPanel({ lang }: { lang: Lang }) {
                   )}
                 </div>
 
-                {/* Optional note */}
                 <div>
                   <label htmlFor="sponsor-note" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-muted">
                     {lang === 'vi' ? 'Lời nhắn kèm theo (tuỳ chọn)' : 'Transfer note (optional)'}
@@ -202,49 +213,79 @@ export default function SponsorPanel({ lang }: { lang: Lang }) {
                   />
                 </div>
 
-                {/* Account details copy rows */}
                 <div className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-elevated/45">
                   <div className="flex items-center justify-between gap-3 px-4 py-3 text-sm">
                     <span className="text-muted">{lang === 'vi' ? 'Ngân hàng' : 'Bank'}</span>
                     <span className="font-bold text-ink">{SPONSOR_BANK.bankName}</span>
                   </div>
-
                   <div className="flex items-center justify-between gap-3 px-4 py-3 text-sm">
                     <span className="text-muted">{lang === 'vi' ? 'Số tài khoản' : 'Account no.'}</span>
                     <div className="flex items-center gap-2">
-                      <span className="font-mono font-bold text-ink tracking-wide">
+                      <span className="font-mono font-bold tracking-wide text-ink">
                         {SPONSOR_BANK.accountNumber}
                       </span>
-                      <CopyButton
-                        value={SPONSOR_BANK.accountNumber}
-                        label={lang === 'vi' ? 'Copy' : 'Copy'}
-                        copiedLabel={lang === 'vi' ? 'Đã chép' : 'Copied'}
-                      />
+                      <CopyButton value={SPONSOR_BANK.accountNumber} label="Copy" copiedLabel={lang === 'vi' ? 'Đã chép' : 'Copied'} />
                     </div>
                   </div>
-
                   <div className="flex items-center justify-between gap-3 px-4 py-3 text-sm">
                     <span className="text-muted">{lang === 'vi' ? 'Chủ tài khoản' : 'Account name'}</span>
                     <span className="font-bold text-ink">{SPONSOR_BANK.accountName}</span>
                   </div>
-
                   <div className="flex items-center justify-between gap-3 px-4 py-3 text-sm">
                     <span className="text-muted">{lang === 'vi' ? 'Nội dung' : 'Note'}</span>
                     <div className="flex min-w-0 items-center gap-2">
                       <span className="truncate font-mono text-xs font-medium text-ink">
                         {cleanNote}
                       </span>
-                      <CopyButton
-                        value={cleanNote}
-                        label={lang === 'vi' ? 'Copy' : 'Copy'}
-                        copiedLabel={lang === 'vi' ? 'Đã chép' : 'Copied'}
-                      />
+                      <CopyButton value={cleanNote} label="Copy" copiedLabel={lang === 'vi' ? 'Đã chép' : 'Copied'} />
                     </div>
                   </div>
                 </div>
               </div>
             </motion.div>
-          ) : (
+          )}
+
+          {tab === 'github' && (
+            <motion.div
+              key="github"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.2 }}
+              className="mt-8 flex flex-col items-center py-4 text-center"
+            >
+              <span className="flex h-16 w-16 items-center justify-center rounded-full bg-rose-500/12 text-rose-500 ring-4 ring-rose-500/10">
+                <Heart className="h-8 w-8 fill-rose-500" />
+              </span>
+              <h2 className="mt-5 text-2xl font-bold text-ink">
+                {lang === 'vi' ? 'Ủng hộ qua GitHub Sponsors' : 'Sponsor via GitHub Sponsors'}
+              </h2>
+              <p className="mt-2 max-w-md text-sm leading-relaxed text-ink-secondary">
+                {lang === 'vi'
+                  ? 'Thanh toán quốc tế an toàn qua thẻ Visa / Mastercard / Apple Pay / Google Pay — chọn ủng hộ 1 lần hoặc hằng tháng, nhận ngay huy hiệu Sponsor trên GitHub!'
+                  : 'Secure worldwide support via Visa, Mastercard, Apple Pay, or Google Pay — choose one-time or monthly and earn a Sponsor badge on GitHub!'}
+              </p>
+
+              <a
+                href={SPONSOR_GITHUB.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary mt-6 inline-flex h-12 items-center gap-2.5 rounded-full px-7 text-sm font-bold"
+              >
+                <GitHubIcon className="h-4 w-4" />
+                <span>github.com/sponsors/{SPONSOR_GITHUB.handle}</span>
+                <ExternalLink className="h-4 w-4" />
+              </a>
+
+              <p className="mt-3 text-xs text-muted">
+                {lang === 'vi'
+                  ? '0% phí nền tảng cho nhà phát triển cá nhân.'
+                  : '0% platform fee for individual developers.'}
+              </p>
+            </motion.div>
+          )}
+
+          {tab === 'crypto' && (
             <motion.div
               key="crypto"
               initial={{ opacity: 0, y: 10 }}
@@ -253,7 +294,6 @@ export default function SponsorPanel({ lang }: { lang: Lang }) {
               transition={{ duration: 0.2 }}
               className="mt-8 grid gap-8 md:grid-cols-12 md:items-center"
             >
-              {/* Left: Local BSC QR */}
               <div className="flex flex-col items-center md:col-span-5">
                 <div className="overflow-hidden rounded-[26px] border border-line-strong bg-white p-4 shadow-md">
                   <img
@@ -272,7 +312,6 @@ export default function SponsorPanel({ lang }: { lang: Lang }) {
                 </p>
               </div>
 
-              {/* Right: Wallet details & safety warning */}
               <div className="space-y-5 md:col-span-7">
                 <div className="flex items-start gap-3 rounded-2xl border border-amber/35 bg-peach p-4">
                   <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber" />
@@ -323,13 +362,12 @@ export default function SponsorPanel({ lang }: { lang: Lang }) {
         </AnimatePresence>
       </div>
 
-      {/* Warm appreciation note */}
       <div className="mt-8 flex flex-col items-center justify-between gap-4 rounded-[26px] border border-ok/25 bg-ok-soft/60 px-6 py-4 text-center sm:flex-row sm:text-left">
         <div className="flex items-center gap-3">
           <Heart className="h-5 w-5 shrink-0 fill-rose-500 text-rose-500" />
           <p className="text-sm text-ink-secondary">
             {lang === 'vi'
-              ? 'Cảm ơn bạn đã yêu quý và sử dụng Keepframe — tặng 1 ⭐ trên GitHub cũng là sự ủng hộ rất lớn rồi!'
+              ? 'Cảm ơn bạn đã yêu quý Keepframe — tặng 1 ⭐ trên GitHub cũng là sự ủng hộ rất lớn rồi!'
               : 'Thank you for using Keepframe — even a GitHub ⭐ means the world!'}
           </p>
         </div>

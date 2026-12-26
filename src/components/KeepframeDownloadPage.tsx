@@ -530,8 +530,8 @@ export default function KeepframeDownloadPage({ lang }: { lang: Lang }) {
                 </h2>
                 <p className="mt-0.5 text-xs leading-relaxed text-ink-secondary sm:text-sm">
                   {lang === 'vi'
-                    ? 'Hỗ trợ VietQR (Techcombank) và Crypto (BSC BEP20). Hoàn toàn tự nguyện — Keepframe vẫn luôn miễn phí!'
-                    : 'Supports Vietnam VietQR (Techcombank) & Crypto (BSC BEP20). Always optional — Keepframe stays free!'}
+                    ? 'Hỗ trợ VietQR (Techcombank), GitHub Sponsors (thẻ quốc tế) và Crypto (BSC BEP20).'
+                    : 'Supports Vietnam VietQR, GitHub Sponsors (cards worldwide), and Crypto (BSC BEP20).'}
                 </p>
               </div>
             </div>

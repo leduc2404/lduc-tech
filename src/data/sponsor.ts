@@ -7,6 +7,11 @@ export const SPONSOR_BANK = {
   defaultNote: 'Ung ho Keepframe',
 };
 
+export const SPONSOR_GITHUB = {
+  handle: 'leduc2404',
+  url: 'https://github.com/sponsors/leduc2404',
+};
+
 export const SPONSOR_CRYPTO = {
   network: 'BNB Smart Chain (BEP20)',
   tokens: 'USDT · USDC · BNB',
@@ -38,3 +43,4 @@ export function buildVietQrUrl(amount: number, note = SPONSOR_BANK.defaultNote):
 export function formatVnd(amount: number): string {
   return new Intl.NumberFormat('vi-VN').format(amount) + 'đ';
 }
+
